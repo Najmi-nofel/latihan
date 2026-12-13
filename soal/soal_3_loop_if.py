@@ -26,7 +26,11 @@
 #   3. Kalau angka genap (angka % 2 == 0), tambah penghitung dengan 1
 #   4. return penghitung
 def hitung_genap(daftar):
-    pass
+    jumlah = 0
+    for angka in daftar:
+        if angka % 2 == 0:
+            jumlah += 1
+    return jumlah
 
 
 # ------------------------------------------------------------
@@ -48,7 +52,13 @@ def hitung_genap(daftar):
 #   Pertanyaan: kenapa tidak mulai dari terbesar = 0?
 #   (petunjuk: lihat contoh angka negatif)
 def angka_terbesar(daftar):
-    pass
+    if len(daftar) == 0:
+        return None
+    terbesar = daftar[0]
+    for angka in daftar:
+        if angka > terbesar:
+            terbesar = angka
+    return terbesar
 
 
 # ------------------------------------------------------------
@@ -74,7 +84,17 @@ def angka_terbesar(daftar):
 #   7. return hasil
 #   Pertanyaan: apa yang terjadi kalau cek "habis dibagi 3" ditaruh paling atas?
 def fizzbuzz(n):
-    pass
+    hasil = []
+    for i in range(1, n+1):
+        if int(i) % 3 == 0 and int(i) % 5 == 0:
+            hasil.append("FizzBuzz")
+        elif int(i) % 3 == 0:
+            hasil.append("Fizz")
+        elif int(i) % 5 == 0:
+            hasil.append("Buzz")
+        else:
+            hasil.append(str(i))
+    return hasil
 
 
 # ------------------------------------------------------------
@@ -95,8 +115,13 @@ def fizzbuzz(n):
 #   4. Kalau huruf kecil itu ada di "aiueo"  (pakai: if ... in "aiueo":),
 #      tambah penghitung dengan 1
 #   5. return penghitung
-def hitung_vokal(teks):
-    pass
+def hitung_vokal(teks: str):
+    peghitung = 0
+    vokal = "aiueo"
+    for huruf in list(teks):
+        if huruf.lower() in vokal:
+            peghitung += 1
+    return peghitung
 
 
 # Bagian di bawah ini untuk mencoba. Tidak perlu diubah.
