@@ -28,7 +28,9 @@
 #   2. Kalau sisanya 0, return "genap"
 #   3. Selain itu (else), return "ganjil"
 def genap_ganjil(angka):
-    pass
+    if angka % 2 == 0:
+        return "genap"
+    return "ganjil"
 
 
 # ------------------------------------------------------------
@@ -46,8 +48,12 @@ def genap_ganjil(angka):
 # Langkah:
 #   1. Kalau total_belanja lebih besar ATAU SAMA DENGAN 100000 (>=), return 0
 #   2. Selain itu, return 15000
+
+
 def ongkir(total_belanja):
-    pass
+    if total_belanja >= 100000:
+        return 0
+    return 15000
 
 
 # ------------------------------------------------------------
@@ -76,8 +82,17 @@ def ongkir(total_belanja):
 #   4. elif nilai >= 55 -> "C"
 #   5. else -> "D"
 #   Pertanyaan: kenapa urutannya harus dari yang paling tinggi?
+#   jawab: karena python membaca code dari paling atas baris perbaris, jika pakai > angak kecil dulu maka otomatis akan true sehingga berpeluang menghasilkan bug seperti nilai_huruf(90)  -> "c", dan code tidak mendeteksi adanya error karena logikanya benar.
 def nilai_huruf(nilai):
-    pass
+    if nilai < 0 or nilai > 100:
+        return "tidak valid"
+    elif nilai >= 85:
+        return "A"
+    elif nilai >= 70:
+        return "B"
+    elif nilai >= 55:
+        return "C"
+    return "D"
 
 
 # ------------------------------------------------------------
@@ -104,7 +119,12 @@ def nilai_huruf(nilai):
 # status 401 Unauthorized. Pola "cek yang gagal dulu, lalu return"
 # akan sering kamu pakai.
 def login(username, password):
-    pass
+    if username != "admin":
+        return "username tidak ditemukan"
+    elif password != "rahasia":
+        return "password salah"
+    else:
+        return "login berhasil"
 
 
 # Bagian di bawah ini untuk mencoba. Tidak perlu diubah.
