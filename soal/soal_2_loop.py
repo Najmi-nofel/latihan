@@ -26,7 +26,10 @@
 #   3. Di setiap putaran, tambahkan i ke total
 #   4. Setelah loop selesai, return total
 def jumlah_sampai(n):
-    pass
+    total = 0
+    for i in range(1, n+1):
+        total += i
+    return total
 
 
 # ------------------------------------------------------------
@@ -47,7 +50,11 @@ def jumlah_sampai(n):
 #   3. return hasil
 #   Pertanyaan: apa yang terjadi kalau lupa menulis n = n - 1?
 def hitung_mundur(n):
-    pass
+    hasil = []
+    while n > 0:
+        hasil.append(n)
+        n -= 1
+    return hasil
 
 
 # ------------------------------------------------------------
@@ -66,7 +73,10 @@ def hitung_mundur(n):
 #   3. Kalikan hasil dengan i
 #   4. return hasil
 def faktorial(n):
-    pass
+    hasil = 1
+    for i in range(1, n+1):
+        hasil *= i
+    return hasil
 
 
 # ------------------------------------------------------------
@@ -86,7 +96,12 @@ def faktorial(n):
 #      (coba bayangkan di kertas untuk "abc": "a" -> "ba" -> "cba")
 #   4. return hasil
 def balik_teks(teks):
-    pass
+    hasil = ""
+    panjang = len(teks)-1
+    while panjang >= 0:
+        hasil += teks[panjang]
+        panjang -= 1
+    return hasil
 
 
 # Bagian di bawah ini untuk mencoba. Tidak perlu diubah.
