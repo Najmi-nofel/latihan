@@ -31,7 +31,10 @@
 #   3. Kalau loop selesai dan tidak ketemu, return -1
 #      (taruh di LUAR loop, bukan di dalam else)
 def cari_posisi(daftar, target):
-    pass
+    for i in range(len(daftar)):
+        if daftar[i] == target:
+            return i
+    return -1
 
 
 # ------------------------------------------------------------
@@ -50,7 +53,12 @@ def cari_posisi(daftar, target):
 #   3. Kalau item BELUM ada di hasil (if item not in hasil:), append ke hasil
 #   4. return hasil
 def hapus_duplikat(daftar):
-    pass
+    hasil = []
+    for item in daftar:
+        if item in hasil:
+            continue
+        hasil.append(item)
+    return hasil
 
 
 # ------------------------------------------------------------
@@ -72,7 +80,12 @@ def hapus_duplikat(daftar):
 #   5. return hasil
 #   Pertanyaan: error apa yang muncul kalau langkah 3 dihapus?
 def hitung_kemunculan(daftar):
-    pass
+    hasil = {}
+    for item in daftar:
+        if item not in hasil.keys():
+            hasil[item] = 0
+        hasil[item] += 1
+    return hasil
 
 
 # ------------------------------------------------------------
@@ -100,8 +113,12 @@ def hitung_kemunculan(daftar):
 #
 # Kenapa penting: nanti di database, ini sama dengan
 #   SELECT nama FROM produk WHERE harga < 10000;
-def nama_produk_murah(daftar_produk, batas):
-    pass
+def nama_produk_murah(daftar_produk: list[dict], batas):
+    hasil = []
+    for items in daftar_produk:
+        if items["harga"] < batas:
+            hasil.append(items["nama"])
+    return hasil
 
 
 # Bagian di bawah ini untuk mencoba. Tidak perlu diubah.
